@@ -1,0 +1,603 @@
+/* ========================================
+   DASHBOARD CSS - Library Management System
+   ======================================== */
+
+/* CSS Variables */
+:root {
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --success-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    --info-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    --warning-gradient: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+    --card-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    --card-shadow-hover: 0 8px 25px rgba(0, 0, 0, 0.15);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Body Styling */
+body {
+    background: linear-gradient(to bottom right, #f8f9fa, #e9ecef);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+}
+
+/* ========================================
+   EQUAL HEIGHT CARDS
+   ======================================== */
+
+.stat-card,
+.issue-card,
+.fine-card {
+    height: 100%;
+    min-height: 200px;
+    border-radius: 15px;
+    box-shadow: var(--card-shadow);
+    transition: var(--transition);
+    border: none;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Card Gradient Overlay */
+.stat-card::before,
+.fine-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 100%);
+    pointer-events: none;
+}
+
+/* Hover Effects */
+.stat-card:hover,
+.issue-card:hover,
+.fine-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: var(--card-shadow-hover);
+}
+
+/* ========================================
+   CARD BODY STYLING
+   ======================================== */
+
+.stat-card .card-body,
+.issue-card .card-body,
+.fine-card .card-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    height: 100%;
+}
+
+/* ========================================
+   ICONS
+   ======================================== */
+
+.stat-card i,
+.issue-card i,
+.fine-card i {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    opacity: 0.95;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { 
+        transform: translateY(0px); 
+    }
+    50% { 
+        transform: translateY(-10px); 
+    }
+}
+
+/* ========================================
+   NUMBERS/STATISTICS
+   ======================================== */
+
+.stat-card h3,
+.issue-card h3,
+.fine-card h3 {
+    font-size: 2.75rem;
+    font-weight: 800;
+    margin: 0.5rem 0;
+    letter-spacing: -1px;
+}
+
+/* ========================================
+   LABELS
+   ======================================== */
+
+.stat-card p,
+.issue-card p,
+.fine-card p {
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+    opacity: 0.95;
+}
+
+/* ========================================
+   BUTTONS
+   ======================================== */
+
+.stat-card .btn,
+.issue-card .btn,
+.fine-card .btn {
+    border-radius: 25px;
+    padding: 0.5rem 1.5rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+    transition: var(--transition);
+    margin-top: auto;
+}
+
+.stat-card .btn:hover,
+.issue-card .btn:hover,
+.fine-card .btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* ========================================
+   ISSUE CARDS WITH BORDER
+   ======================================== */
+
+.issue-card {
+    background: white;
+    border: 3px solid;
+}
+
+.issue-card.border-primary {
+    border-color: #0d6efd !important;
+}
+
+.issue-card.border-success {
+    border-color: #198754 !important;
+}
+
+.issue-card.border-danger {
+    border-color: #dc3545 !important;
+}
+
+/* ========================================
+   SECTION HEADERS
+   ======================================== */
+
+.section-header {
+    margin: 2.5rem 0 1.5rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #2c3e50;
+    position: relative;
+    padding-bottom: 0.5rem;
+}
+
+.section-header::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(to right, #667eea, #764ba2);
+    border-radius: 2px;
+}
+
+
+.dashboard-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #ffffff;
+    padding: 1.5rem;
+    border-radius: 15px;
+    margin-bottom: 2rem;
+    box-shadow: var(--card-shadow);
+}
+
+.dashboard-header h1 {
+    margin: 0;
+    font-weight: 700;
+}
+
+.dashboard-header small {
+    opacity: 0.9;
+    font-size: 1rem;
+}
+
+.alert {
+    border-radius: 12px;
+    border: none;
+    box-shadow: var(--card-shadow);
+    animation: slideDown 0.5s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.table-card {
+    border-radius: 15px;
+    box-shadow: var(--card-shadow);
+    border: none;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.table-card .card-header {
+    border: none;
+    padding: 1.25rem 1.5rem;
+    font-weight: 700;
+}
+
+.table-card .card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.overdue-row {
+    background-color: #fff3cd;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { 
+        background-color: #fff3cd; 
+    }
+    50% { 
+        background-color: #ffe69c; 
+    }
+}
+
+.badge {
+    padding: 0.5em 0.85em;
+    font-weight: 600;
+    border-radius: 8px;
+}
+
+.list-group-item {
+    border: none;
+    border-radius: 10px !important;
+    margin-bottom: 0.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: var(--transition);
+}
+
+.list-group-item:hover {
+    transform: translateX(8px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.footer-stats {
+    border-radius: 15px;
+    box-shadow: var(--card-shadow);
+    background: white;
+}
+
+.footer-stats p {
+    margin: 0;
+}
+
+.quick-actions .btn {
+    border-radius: 12px;
+    padding: 1rem;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.quick-actions .btn:hover {
+    transform: translateX(5px);
+}
+
+.main-content {
+    padding: 1.5rem;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+.table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.table {
+    margin-bottom: 0;
+}
+
+.table thead th {
+    border-bottom: 2px solid #dee2e6;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(0, 0, 0, 0.02);
+}
+
+@media (max-width: 768px) {
+    .stat-card h3,
+    .issue-card h3,
+    .fine-card h3 {
+        font-size: 2rem;
+    }
+
+    .stat-card i,
+    .issue-card i,
+    .fine-card i {
+        font-size: 2.5rem;
+    }
+
+    .section-header {
+        font-size: 1.25rem;
+        margin: 2rem 0 1rem;
+    }
+
+    .stat-card,
+    .issue-card,
+    .fine-card {
+        min-height: 180px;
+    }
+
+    .table-responsive {
+        font-size: 0.875rem;
+    }
+
+    .footer-stats p {
+        font-size: 0.75rem;
+    }
+
+    .dashboard-header {
+        padding: 1.25rem;
+    }
+
+    .dashboard-header h1 {
+        font-size: 1.5rem;
+    }
+
+    .dashboard-header small {
+        font-size: 0.875rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .stat-card,
+    .issue-card,
+    .fine-card {
+        min-height: 160px;
+    }
+
+    .stat-card h3,
+    .issue-card h3,
+    .fine-card h3 {
+        font-size: 1.75rem;
+    }
+
+    .stat-card .card-body,
+    .issue-card .card-body,
+    .fine-card .card-body {
+        padding: 1.5rem 1rem;
+    }
+
+    .stat-card i,
+    .issue-card i,
+    .fine-card i {
+        font-size: 2rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .section-header {
+        font-size: 1.1rem;
+        margin: 1.5rem 0 1rem;
+    }
+
+    .section-header::after {
+        width: 40px;
+        height: 3px;
+    }
+
+    .main-content {
+        padding: 1rem;
+    }
+
+    .dashboard-header {
+        padding: 1rem;
+    }
+
+    .dashboard-header h1 {
+        font-size: 1.25rem;
+    }
+
+    .dashboard-header small {
+        font-size: 0.8rem;
+    }
+
+    .table-card .card-header {
+        padding: 1rem;
+    }
+
+    .table-card .card-header h5 {
+        font-size: 1rem;
+    }
+
+    .table {
+        font-size: 0.8rem;
+    }
+
+    .badge {
+        font-size: 0.7rem;
+        padding: 0.35em 0.6em;
+    }
+
+    .btn-lg {
+        font-size: 0.95rem;
+        padding: 0.75rem;
+    }
+
+    .quick-actions .btn i {
+        font-size: 1rem;
+    }
+
+    .list-group-item {
+        padding: 0.75rem;
+        font-size: 0.875rem;
+    }
+
+    .alert {
+        font-size: 0.875rem;
+        padding: 0.75rem;
+    }
+}
+
+@media (max-width: 375px) {
+    .stat-card h3,
+    .issue-card h3,
+    .fine-card h3 {
+        font-size: 1.5rem;
+    }
+
+    .stat-card,
+    .issue-card,
+    .fine-card {
+        min-height: 150px;
+    }
+
+    .footer-stats {
+        font-size: 0.7rem;
+    }
+}
+
+@media print {
+    .stat-card,
+    .issue-card,
+    .fine-card,
+    .table-card {
+        box-shadow: none;
+        break-inside: avoid;
+    }
+
+    .btn,
+    .alert,
+    .quick-actions {
+        display: none;
+    }
+
+    body {
+        background: white;
+    }
+
+    .dashboard-header {
+        background: #667eea;
+        color: white;
+    }
+}
+
+.shadow-custom {
+    box-shadow: var(--card-shadow);
+}
+
+.shadow-custom-hover:hover {
+    box-shadow: var(--card-shadow-hover);
+}
+
+.gradient-primary {
+    background: var(--primary-gradient);
+}
+
+.gradient-success {
+    background: var(--success-gradient);
+}
+
+.gradient-info {
+    background: var(--info-gradient);
+}
+
+.gradient-warning {
+    background: var(--warning-gradient);
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.slide-up {
+    animation: slideUp 0.5s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.btn:focus,
+.form-control:focus {
+    outline: 2px solid #667eea;
+    outline-offset: 2px;
+}
+
+@media (prefers-contrast: high) {
+    .stat-card,
+    .issue-card,
+    .fine-card {
+        border: 2px solid currentColor;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
